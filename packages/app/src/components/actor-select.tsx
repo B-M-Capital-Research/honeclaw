@@ -61,7 +61,7 @@ export function ActorSelect(props: ActorSelectProps) {
         props.onChange(actor)
       }}
       class={[
-        "min-w-[16rem] rounded border border-[color:var(--border)] bg-transparent px-2 py-1 text-xs text-[color:var(--text-primary)] disabled:opacity-50",
+        "min-w-0 max-w-full rounded border border-[color:var(--border)] bg-transparent px-2 py-1 text-xs text-[color:var(--text-primary)] disabled:opacity-50 sm:min-w-[16rem]",
         props.class ?? "",
       ].join(" ")}
     >

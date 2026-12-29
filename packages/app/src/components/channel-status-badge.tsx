@@ -118,15 +118,15 @@ export function ChannelStatusBadge() {
   }
 
   return (
-    <div ref={containerRef} class="relative z-50">
+    <div ref={containerRef} class="relative z-50 min-w-0">
       {/* 主 Badge 按钮 */}
       <button
         type="button"
         onClick={toggle}
-        class="flex max-w-[min(70vw,680px)] items-center gap-1.5 rounded-full border border-[color:var(--border)] bg-[color:var(--panel)] px-3 py-1.5 text-xs font-medium text-[color:var(--text-secondary)] shadow-sm transition hover:bg-[color:var(--surface)] hover:text-[color:var(--text-primary)]"
+        class="flex max-w-[calc(100vw-4.5rem)] items-center gap-1.5 rounded-full border border-[color:var(--border)] bg-[color:var(--panel)] px-3 py-1.5 text-xs font-medium text-[color:var(--text-secondary)] shadow-sm transition hover:bg-[color:var(--surface)] hover:text-[color:var(--text-primary)] md:max-w-[min(70vw,680px)]"
       >
         <span class={["h-2 w-2 shrink-0 rounded-full", dotColor()].join(" ")} />
-        <span class="truncate">{summaryText()}</span>
+        <span class="min-w-0 truncate">{summaryText()}</span>
         {/* 下箭头 */}
         <svg
           class={["h-3 w-3 shrink-0 transition-transform duration-150", open() ? "rotate-180" : ""].join(" ")}
@@ -141,7 +141,7 @@ export function ChannelStatusBadge() {
 
       {/* 下拉面板 */}
       <Show when={open()}>
-        <div class="absolute right-0 top-full mt-1.5 min-w-[320px] max-w-[420px] rounded-lg border border-[color:var(--border)] bg-[color:var(--panel)] p-3 shadow-xl">
+        <div class="absolute right-0 top-full mt-1.5 w-[min(360px,calc(100vw-1rem))] rounded-lg border border-[color:var(--border)] bg-[color:var(--panel)] p-3 shadow-xl md:min-w-[320px] md:max-w-[420px]">
           <Show when={backend.state.isDesktop}>
             <div class="mb-2.5 flex items-center justify-between gap-2">
               <div class="text-[10px] text-[color:var(--text-muted)]">

@@ -141,6 +141,9 @@ const ZH = {
     not_connected_title: "尚未连接到 Hone 后端",
     not_connected_prefix: "后端未连接：",
     not_connected_hint: "请在设置页检查后端连接后重试。",
+    open_nav: "打开导航菜单",
+    close_nav: "关闭导航菜单",
+    back_to_list: "返回列表",
   },
 
   units: {
@@ -300,6 +303,9 @@ const EN: typeof ZH = {
     not_connected_prefix: "Backend disconnected: ",
     not_connected_hint:
       "Check the backend connection on the Settings page and retry.",
+    open_nav: "Open navigation menu",
+    close_nav: "Close navigation menu",
+    back_to_list: "Back to list",
   },
 
   units: {

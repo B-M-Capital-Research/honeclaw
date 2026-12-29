@@ -7,6 +7,11 @@ const ZH = {
     query_button: "查询",
     loading_button: "加载中…",
     err_pick_user: "请选择用户",
+    empty_no_users_title: "暂无活跃用户的推送日程",
+    empty_no_users_desc: "当前还没有包含会话、持仓或档案记录的用户。用户通过任一渠道发起对话或建立持仓后，将自动出现在这里。",
+    empty_pick_user_title: "选择一个用户查看推送日程",
+    empty_pick_user_desc: "在上方下拉列表中选择用户，即可查看其勿扰时段、即时推送规则与每日定时推送清单。",
+    loading_overview: "正在加载推送日程…",
   },
   source: {
     digest: "Digest",
@@ -63,6 +68,11 @@ const EN: typeof ZH = {
     query_button: "Query",
     loading_button: "Loading…",
     err_pick_user: "Pick a user first.",
+    empty_no_users_title: "No active user schedules yet",
+    empty_no_users_desc: "No users with sessions, holdings, or profiles were found. Once a user starts a conversation or adds holdings, their schedule appears here automatically.",
+    empty_pick_user_title: "Select a user to inspect push schedule",
+    empty_pick_user_desc: "Choose a user above to view their quiet hours, immediate push policy, and scheduled digest/cron entries.",
+    loading_overview: "Loading push schedule…",
   },
   source: {
     digest: "Digest",
