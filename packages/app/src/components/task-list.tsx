@@ -27,7 +27,7 @@ export function TaskList() {
     }
 
     return (
-        <div class="flex h-full min-h-0 w-[320px] flex-col border-r border-[color:var(--border)] bg-[color:var(--surface)]">
+        <div class="flex h-full min-h-0 w-full flex-col bg-[color:var(--surface)] md:w-[320px] md:border-r md:border-[color:var(--border)]">
             <div class="border-b border-[color:var(--border)] px-4 py-3">
                 <div class="flex items-center justify-between">
                     <div>

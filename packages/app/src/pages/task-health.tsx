@@ -11,10 +11,12 @@ import { tpl, useLocale } from "@/lib/i18n"
 import {
   TASK_HEALTH_DAYS_OPTIONS,
   relativeTaskRunTime,
+  runtimeDirAlias,
   shortTaskRunTime,
   taskFilterOptions,
   taskRunDurationMs,
   taskRunOutcomeClass,
+  taskRunOutcomeLabel,
   taskSuccessRate,
   taskSummaryRows,
 } from "./task-health-model"
@@ -103,13 +105,15 @@ export default function TaskHealthPage() {
         >
           {loading() ? TASK_HEALTH.page.refreshing_button : TASK_HEALTH.page.refresh_button}
         </button>
-        <Show when={runtimeDir()}>
-          <span
-            class="ml-auto text-[10px] text-[color:var(--text-muted)]"
-            title={runtimeDir()}
-          >
-            {runtimeDir()}
-          </span>
+        <Show when={runtimeDirAlias(runtimeDir())}>
+          {(alias) => (
+            <span
+              class="ml-auto rounded border border-[color:var(--border)] bg-white/[0.03] px-2 py-0.5 text-[11px] text-[color:var(--text-muted)]"
+              title={runtimeDir()}
+            >
+              {TASK_HEALTH.page.runtime_label}：{alias()}
+            </span>
+          )}
         </Show>
       </div>
 
@@ -127,7 +131,7 @@ export default function TaskHealthPage() {
         <div class="overflow-x-auto rounded border border-[color:var(--border)]">
           <table class="w-full text-xs">
             <thead class="bg-white/[0.03] text-[color:var(--text-muted)]">
-              <tr>
+              <tr class="whitespace-nowrap">
                 <th class="px-3 py-2 text-left font-normal">{TASK_HEALTH.summary.col_task}</th>
                 <th class="px-3 py-2 text-right font-normal">{TASK_HEALTH.summary.col_last_seen}</th>
                 <th class="px-3 py-2 text-right font-normal">{TASK_HEALTH.summary.col_runs_24h}</th>
@@ -157,22 +161,22 @@ export default function TaskHealthPage() {
                     <tr class="border-t border-[color:var(--border)] hover:bg-white/[0.02]">
                       <td class="px-3 py-2 font-mono text-[11px]">{row.task}</td>
                       <td
-                        class="px-3 py-2 text-right text-[color:var(--text-muted)]"
+                        class="whitespace-nowrap px-3 py-2 text-right tabular-nums text-[color:var(--text-muted)]"
                         title={row.last_seen_at ?? ""}
                       >
                         {relativeTaskRunTime(row.last_seen_at, now())}
                       </td>
-                      <td class="px-3 py-2 text-right">{row.runs_24h}</td>
-                      <td class="px-3 py-2 text-right text-emerald-300">
+                      <td class="px-3 py-2 text-right tabular-nums">{row.runs_24h}</td>
+                      <td class="px-3 py-2 text-right tabular-nums text-emerald-300">
                         {row.ok_24h}
                       </td>
-                      <td class="px-3 py-2 text-right text-[color:var(--text-muted)]">
+                      <td class="px-3 py-2 text-right tabular-nums text-[color:var(--text-muted)]">
                         {row.skipped_24h}
                       </td>
-                      <td class="px-3 py-2 text-right text-rose-300">
+                      <td class="px-3 py-2 text-right tabular-nums text-rose-300">
                         {row.failed_24h}
                       </td>
-                      <td class="px-3 py-2 text-right">{taskSuccessRate(row)}</td>
+                      <td class="px-3 py-2 text-right tabular-nums">{taskSuccessRate(row)}</td>
                       <td
                         class="max-w-[24rem] px-3 py-2 text-left"
                         title={
@@ -226,7 +230,7 @@ export default function TaskHealthPage() {
         <div class="flex-1 overflow-auto rounded border border-[color:var(--border)]">
           <table class="w-full text-xs">
             <thead class="sticky top-0 bg-[color:var(--bg-elevated)] text-[color:var(--text-muted)]">
-              <tr>
+              <tr class="whitespace-nowrap">
                 <th class="px-3 py-2 text-left font-normal">{TASK_HEALTH.runs.col_started}</th>
                 <th class="px-3 py-2 text-left font-normal">{TASK_HEALTH.runs.col_task}</th>
                 <th class="px-3 py-2 text-left font-normal">{TASK_HEALTH.runs.col_outcome}</th>
@@ -253,21 +257,21 @@ export default function TaskHealthPage() {
                   {(run) => (
                     <tr class="border-t border-[color:var(--border)] hover:bg-white/[0.02]">
                       <td
-                        class="px-3 py-1.5 font-mono text-[10px] text-[color:var(--text-muted)]"
+                        class="px-3 py-1.5 font-mono text-[10px] tabular-nums text-[color:var(--text-muted)]"
                         title={run.started_at}
                       >
                         {shortTaskRunTime(run.started_at, useLocale())}
                       </td>
                       <td class="px-3 py-1.5 font-mono text-[11px]">{run.task}</td>
-                      <td class="px-3 py-1.5">
+                      <td class="whitespace-nowrap px-3 py-1.5">
                         <span
-                          class={`inline-block rounded px-1.5 py-0.5 text-[10px] uppercase ${taskRunOutcomeClass(run.outcome)}`}
+                          class={`inline-block whitespace-nowrap rounded px-1.5 py-0.5 text-[10px] ${taskRunOutcomeClass(run.outcome)}`}
                         >
-                          {run.outcome}
+                          {taskRunOutcomeLabel(run.outcome)}
                         </span>
                       </td>
-                      <td class="px-3 py-1.5 text-right">{run.items}</td>
-                      <td class="px-3 py-1.5 text-right text-[color:var(--text-muted)]">
+                      <td class="px-3 py-1.5 text-right tabular-nums">{run.items}</td>
+                      <td class="px-3 py-1.5 text-right tabular-nums text-[color:var(--text-muted)]">
                         {taskRunDurationMs(run.started_at, run.ended_at)}ms
                       </td>
                       <td

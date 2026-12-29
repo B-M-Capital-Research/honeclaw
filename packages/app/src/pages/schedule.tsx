@@ -1,12 +1,15 @@
-import { For, Show, createSignal } from "solid-js"
+import { For, Show, createEffect, createMemo, createSignal } from "solid-js"
 import { ActorSelect } from "@/components/actor-select"
+import { useCompanyProfiles } from "@/context/company-profiles"
+import { usePortfolio } from "@/context/portfolio"
+import { useSessions } from "@/context/sessions"
 import {
   getSchedule,
   type ScheduleEntry,
   type ScheduleOverview,
   type ScheduleSource,
 } from "@/lib/api"
-import { actorKey as uiActorKey, type ActorRef } from "@/lib/actors"
+import { actorKey as uiActorKey, mergeActorSummaries, type ActorRef } from "@/lib/actors"
 import { SCHEDULE } from "@/lib/admin-content/schedule"
 import { tpl } from "@/lib/i18n"
 
@@ -47,10 +50,21 @@ function signedBands(values: number[], sign: "+" | "-"): string {
 }
 
 export default function SchedulePage() {
+  const sessions = useSessions()
+  const portfolio = usePortfolio()
+  const companyProfiles = useCompanyProfiles()
   const [selectedActor, setSelectedActor] = createSignal<ActorRef | null>(null)
   const [overview, setOverview] = createSignal<ScheduleOverview | null>(null)
   const [loading, setLoading] = createSignal(false)
   const [loadError, setLoadError] = createSignal<string | null>(null)
+
+  const availableActors = createMemo(() =>
+    mergeActorSummaries({
+      sessions: sessions.state.users.filter((user) => user.user_id !== "ME"),
+      portfolios: portfolio.actorsList() ?? [],
+      profiles: companyProfiles.actorsList() ?? [],
+    }),
+  )
 
   async function refresh(actor = selectedActor()) {
     if (!actor) {
@@ -71,8 +85,16 @@ export default function SchedulePage() {
     }
   }
 
+  createEffect(() => {
+    if (selectedActor()) return
+    const first = availableActors()[0]?.actor
+    if (!first) return
+    setSelectedActor(first)
+    void refresh(first)
+  })
+
   return (
-    <div class="flex h-full min-h-0 flex-col gap-4 p-4 text-sm">
+    <div class="hf-scrollbar flex h-full min-h-0 flex-col gap-4 overflow-y-auto p-3 text-sm md:p-4">
       <div class="flex flex-wrap items-center gap-3">
         <h1 class="text-lg font-semibold text-[color:var(--text-primary)]">
           {SCHEDULE.page.title}
@@ -101,6 +123,27 @@ export default function SchedulePage() {
       <Show when={loadError()}>
         <div class="rounded border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300">
           {loadError()}
+        </div>
+      </Show>
+
+      <Show when={!overview() && loading()}>
+        <div class="rounded-lg border border-[color:var(--border)] bg-[color:var(--surface)] px-5 py-8 text-center text-xs text-[color:var(--text-muted)]">
+          {SCHEDULE.page.loading_overview}
+        </div>
+      </Show>
+
+      <Show when={!overview() && !loading() && !loadError()}>
+        <div class="rounded-xl border border-dashed border-[color:var(--border)] bg-[color:var(--surface)] px-6 py-10 text-center">
+          <div class="text-sm font-semibold text-[color:var(--text-primary)]">
+            {availableActors().length === 0
+              ? SCHEDULE.page.empty_no_users_title
+              : SCHEDULE.page.empty_pick_user_title}
+          </div>
+          <div class="mx-auto mt-2 max-w-md text-xs leading-relaxed text-[color:var(--text-muted)]">
+            {availableActors().length === 0
+              ? SCHEDULE.page.empty_no_users_desc
+              : SCHEDULE.page.empty_pick_user_desc}
+          </div>
         </div>
       </Show>
 

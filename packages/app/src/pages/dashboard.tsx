@@ -97,7 +97,7 @@ export default function DashboardPage() {
   const channelLabel = (ch: ChannelDef) => ch.name || DASH.channels.opencode_acp_name
 
   return (
-    <div class="hf-scrollbar h-full overflow-y-auto px-6 py-6">
+    <div class="hf-scrollbar h-full overflow-y-auto px-3 py-4 sm:px-6 sm:py-6">
       <div class="mx-auto flex w-full max-w-5xl flex-col gap-6">
         <div class="grid gap-3 md:grid-cols-3">
           <div class="rounded-lg border border-[color:var(--border)] bg-[color:var(--surface)] p-4">
@@ -160,8 +160,8 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div class="rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] p-5 shadow-sm">
-          <div class="mb-3 flex items-center justify-between">
+        <div class="rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] p-4 shadow-sm sm:p-5">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="text-sm font-semibold text-[color:var(--text-primary)]">
                 {DASH.quick_chat.title}
@@ -206,8 +206,8 @@ export default function DashboardPage() {
               onInput={(e) => setInput(e.currentTarget.value)}
               onKeyDown={handleKeyDown}
             />
-            <div class="absolute bottom-0 left-0 right-0 flex items-center justify-between bg-gradient-to-t from-[color:var(--panel)] to-transparent px-3 py-2">
-              <div class="text-[11px] text-[color:var(--text-muted)]/70">
+            <div class="absolute bottom-0 left-0 right-0 flex items-center justify-between gap-2 bg-gradient-to-t from-[color:var(--panel)] to-transparent px-3 py-2">
+              <div class="min-w-0 truncate text-[11px] text-[color:var(--text-muted)]/70">
                 <Show when={agentSettings.loading} fallback={<span>{DASH.quick_chat.shift_enter_hint}</span>}>
                   <span class="animate-pulse">{DASH.quick_chat.loading_settings}</span>
                 </Show>
@@ -216,7 +216,7 @@ export default function DashboardPage() {
                 type="button"
                 onClick={handleSend}
                 disabled={!input().trim()}
-                class="flex h-8 w-8 items-center justify-center rounded-lg bg-[color:var(--accent)] text-white transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:scale-100"
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[color:var(--accent)] text-white transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:scale-100"
                 aria-label={DASH.quick_chat.send_aria}
               >
                 <svg viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4">

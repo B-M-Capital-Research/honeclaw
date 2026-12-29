@@ -8,6 +8,12 @@ const ZH = {
     filter_all: "全部",
     refresh_button: "刷新",
     refreshing_button: "刷新中…",
+    runtime_label: "运行实例",
+  },
+  outcome: {
+    ok: "成功",
+    skipped: "已跳过",
+    failed: "失败",
   },
   summary: {
     eyebrow: "24h 汇总（每个任务一行）",
@@ -49,6 +55,12 @@ const EN: typeof ZH = {
     filter_all: "All",
     refresh_button: "Refresh",
     refreshing_button: "Refreshing…",
+    runtime_label: "Instance",
+  },
+  outcome: {
+    ok: "OK",
+    skipped: "Skipped",
+    failed: "Failed",
   },
   summary: {
     eyebrow: "24h summary (one row per task)",

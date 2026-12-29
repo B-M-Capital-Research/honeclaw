@@ -79,7 +79,7 @@ export function ResearchList() {
   }
 
   return (
-    <div class="flex h-full min-h-0 w-[260px] flex-col border-r border-[color:var(--border)] bg-[color:var(--surface)]">
+    <div class="flex h-full min-h-0 w-full flex-col bg-[color:var(--surface)] md:w-[260px] md:border-r md:border-[color:var(--border)]">
       {/* 头部：标题 + 输入框 */}
       <div class="border-b border-[color:var(--border)] px-4 py-3">
         <div class="text-sm font-semibold tracking-tight">{RESEARCH.list.title}</div>

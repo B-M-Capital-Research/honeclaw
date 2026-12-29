@@ -4,10 +4,12 @@ import { setLocale } from "@/lib/i18n"
 import {
   TASK_HEALTH_DAYS_OPTIONS,
   relativeTaskRunTime,
+  runtimeDirAlias,
   shortTaskRunTime,
   taskFilterOptions,
   taskRunDurationMs,
   taskRunOutcomeClass,
+  taskRunOutcomeLabel,
   taskSuccessRate,
   taskSummaryRows,
 } from "./task-health-model"
@@ -82,6 +84,26 @@ describe("task-health-model", () => {
         taskSummaryFixture({ ok_24h: 3, failed_24h: 1, skipped_24h: 8 }),
       ),
     ).toBe("75%")
+
+    setLocale("zh")
+    expect(taskRunOutcomeLabel("ok")).toBe("成功")
+    expect(taskRunOutcomeLabel("skipped")).toBe("已跳过")
+    expect(taskRunOutcomeLabel("SKIPPED")).toBe("已跳过")
+    expect(taskRunOutcomeLabel("failed")).toBe("失败")
+    expect(taskRunOutcomeLabel("custom")).toBe("custom")
+
+    setLocale("en")
+    expect(taskRunOutcomeLabel("ok")).toBe("OK")
+    expect(taskRunOutcomeLabel("skipped")).toBe("Skipped")
+    expect(taskRunOutcomeLabel("failed")).toBe("Failed")
+    setLocale("zh")
+  })
+
+  it("extracts a clean instance alias without leaking absolute paths", () => {
+    expect(runtimeDirAlias("/Users/alice/.hone/prod-runtime/")).toBe("prod-runtime")
+    expect(runtimeDirAlias("/var/lib/hone/runtime")).toBe("runtime")
+    expect(runtimeDirAlias("C:\\hone\\staging")).toBe("staging")
+    expect(runtimeDirAlias("   ")).toBe("")
   })
 
   it("sorts summary rows and task filter options consistently", () => {

@@ -24,7 +24,7 @@ export function SkillList() {
   const counts = () => skills.counts()
 
   return (
-    <div class="flex h-full min-h-0 w-[320px] flex-col border-r border-[color:var(--border)] bg-[color:var(--surface)]">
+    <div class="flex h-full min-h-0 w-full flex-col bg-[color:var(--surface)] md:w-[320px] md:border-r md:border-[color:var(--border)]">
       <div class="border-b border-[color:var(--border)] px-5 py-5">
         <div class="text-lg font-semibold">{SKILLS.list.title}</div>
         <div class="mt-1 text-sm text-[color:var(--text-muted)]">{SKILLS.list.subtitle}</div>

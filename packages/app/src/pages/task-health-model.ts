@@ -64,6 +64,26 @@ export function taskRunOutcomeClass(outcome: string): string {
   }
 }
 
+export function taskRunOutcomeLabel(outcome: string): string {
+  switch (outcome.toLowerCase()) {
+    case "ok":
+      return TASK_HEALTH.outcome.ok
+    case "skipped":
+      return TASK_HEALTH.outcome.skipped
+    case "failed":
+      return TASK_HEALTH.outcome.failed
+    default:
+      return outcome
+  }
+}
+
+export function runtimeDirAlias(runtimeDir: string): string {
+  const trimmed = runtimeDir.trim().replace(/[\\/]+$/, "")
+  if (!trimmed) return ""
+  const segments = trimmed.split(/[\\/]/).filter(Boolean)
+  return segments[segments.length - 1] ?? ""
+}
+
 export function taskSuccessRate(summary: TaskSummary): string {
   const denominator = summary.ok_24h + summary.failed_24h
   if (denominator === 0) return "—"
